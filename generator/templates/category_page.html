@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{CATEGORY}} Signals — SignalPulse</title>
+  <meta name="description" content="Latest {{CATEGORY}} signals and trending topics. Real-time search intelligence scored and ranked by SignalPulse.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{SITE_URL}}/categories/{{CATEGORY_SLUG}}/">
+
+  <meta property="og:title" content="{{CATEGORY}} Signals — SignalPulse">
+  <meta property="og:description" content="Latest {{CATEGORY}} signals and trending topics. Scored and ranked in real-time.">
+  <meta property="og:url" content="{{SITE_URL}}/categories/{{CATEGORY_SLUG}}/">
+  <meta property="og:type" content="website">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "{{CATEGORY}} Signals",
+    "description": "Latest {{CATEGORY}} signals tracked by SignalPulse",
+    "url": "{{SITE_URL}}/categories/{{CATEGORY_SLUG}}/",
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"{{SITE_URL}}/"},
+        {"@type":"ListItem","position":2,"name":"{{CATEGORY}}","item":"{{SITE_URL}}/categories/{{CATEGORY_SLUG}}/"}
+      ]
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/" class="logo">
+    <span class="logo-dot"></span>
+    SIGNALPULSE
+  </a>
+  <div class="header-right">
+    <nav class="header-nav">
+      <a href="/">Feed</a>
+      <a href="/trending/">Trending</a>
+      <a href="/categories/ai/">AI</a>
+      <a href="/categories/india/">India</a>
+    </nav>
+    <button class="search-trigger">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Search <kbd>⌘K</kbd>
+    </button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span>/</span>
+  <span style="color:var(--text-secondary)">{{CATEGORY}}</span>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-label">Category</div>
+  <h1 class="page-hero-title">{{CATEGORY}} Signals</h1>
+  <p class="page-hero-sub">{{SIGNAL_COUNT}} signals tracked · Updated <span data-timestamp="{{UPDATED_ISO}}">recently</span></p>
+</div>
+
+<div class="container">
+  <div class="main-layout" style="padding:0; margin-top:32px">
+    <main>
+      <div class="signal-grid">
+        {{SIGNAL_CARDS}}
+      </div>
+    </main>
+    <aside class="sidebar">
+      <div class="cta-banner">
+        <div class="cta-banner-label">From SignalPulse</div>
+        <div class="cta-banner-title">{{AI_PRODUCT_NAME}}</div>
+        <div class="cta-banner-sub">{{AI_PRODUCT_TAGLINE}}</div>
+        <a href="{{AI_PRODUCT_URL}}" class="cta-btn" target="_blank" rel="noopener">Explore →</a>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-block-header">All Categories</div>
+        {{ALL_CATEGORY_LINKS}}
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-logo">SIGNALPULSE</span>
+    <span class="footer-tagline mono">Search intelligence before it goes mainstream</span>
+    <div class="footer-links">
+      <a href="/">Feed</a>
+      <a href="/trending/">Trending</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<div id="search-overlay" role="dialog">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search-input" type="text" placeholder="Search signals..." autocomplete="off">
+    </div>
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

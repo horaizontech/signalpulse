@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{SEO_TITLE}}</title>
+  <meta name="description" content="{{SEO_DESCRIPTION}}">
+  <meta name="keywords" content="{{SEO_KEYWORDS}}">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{SITE_URL}}/signals/{{SIGNAL_ID}}/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{SEO_TITLE}}">
+  <meta property="og:description" content="{{SEO_DESCRIPTION}}">
+  <meta property="og:url" content="{{SITE_URL}}/signals/{{SIGNAL_ID}}/">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta property="article:published_time" content="{{PUBLISHED_AT}}">
+  <meta property="article:section" content="{{CATEGORY}}">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{SEO_TITLE}}">
+  <meta name="twitter:description" content="{{SEO_DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+
+  <!-- Schema.org Article -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "{{TITLE}}",
+    "description": "{{SEO_DESCRIPTION}}",
+    "datePublished": "{{PUBLISHED_AT}}",
+    "dateModified": "{{UPDATED_AT}}",
+    "publisher": {
+      "@type": "Organization",
+      "name": "SignalPulse",
+      "url": "{{SITE_URL}}"
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "{{SITE_URL}}/signals/{{SIGNAL_ID}}/"
+    },
+    "breadcrumb": {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"{{SITE_URL}}/"},
+        {"@type":"ListItem","position":2,"name":"{{CATEGORY}}","item":"{{SITE_URL}}/categories/{{CATEGORY_SLUG}}/"},
+        {"@type":"ListItem","position":3,"name":"{{TITLE}}","item":"{{SITE_URL}}/signals/{{SIGNAL_ID}}/"}
+      ]
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <a href="/" class="logo">
+    <span class="logo-dot"></span>
+    SIGNALPULSE
+  </a>
+  <div class="header-right">
+    <nav class="header-nav">
+      <a href="/">Feed</a>
+      <a href="/trending/">Trending</a>
+      <a href="/categories/ai/">AI</a>
+      <a href="/categories/india/">India</a>
+    </nav>
+    <button class="search-trigger" aria-label="Search">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Search <kbd>⌘K</kbd>
+    </button>
+  </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span>/</span>
+  <a href="/categories/{{CATEGORY_SLUG}}/">{{CATEGORY}}</a>
+  <span>/</span>
+  <span style="color:var(--text-secondary)">{{TITLE_SHORT}}</span>
+</div>
+
+<!-- Signal Detail -->
+<article class="signal-detail">
+
+  <!-- Header -->
+  <header class="signal-detail-header">
+    <div class="signal-detail-badges">
+      <span class="signal-category">{{CATEGORY}}</span>
+      <span class="signal-region mono">{{REGION}}</span>
+      <span class="mono muted" style="font-size:11px">via {{SOURCE_NAME}}</span>
+    </div>
+
+    <h1 class="signal-detail-title">{{TITLE}}</h1>
+
+    <!-- Score Block -->
+    <div class="score-large {{SCORE_COLOR}}">
+      <div class="score-large-num">{{SCORE}}</div>
+      <div class="score-large-info">
+        <div class="score-large-label">{{SCORE_LABEL}}</div>
+        <div class="mono muted" style="font-size:11px; margin-top:4px">SignalPulse Score</div>
+        <div class="score-breakdown">
+          <div class="breakdown-item">
+            <span class="breakdown-val">{{BD_VELOCITY}}</span>
+            <span class="breakdown-key">Velocity</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-val">{{BD_CROSS}}</span>
+            <span class="breakdown-key">Cross-Platform</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-val">{{BD_RECENCY}}</span>
+            <span class="breakdown-key">Recency</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="breakdown-val">{{BD_REGIONAL}}</span>
+            <span class="breakdown-key">Regional</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Summary -->
+  <div class="signal-content-block">
+    <h2>Signal Summary</h2>
+    <p>{{SUMMARY}}</p>
+  </div>
+
+  <!-- Why it matters -->
+  <div class="signal-content-block">
+    <h2>Why It Matters</h2>
+    <p>{{WHY_IT_MATTERS}}</p>
+  </div>
+
+  <!-- CTA Banner -->
+  <div class="cta-banner" style="margin: 16px 0;">
+    <div class="cta-banner-label">From the makers of SignalPulse</div>
+    <div class="cta-banner-title">{{AI_PRODUCT_NAME}}</div>
+    <div class="cta-banner-sub">{{AI_PRODUCT_TAGLINE}}</div>
+    <a href="{{AI_PRODUCT_URL}}" class="cta-btn" target="_blank" rel="noopener">Explore →</a>
+  </div>
+
+  <!-- Tags -->
+  <div class="signal-content-block">
+    <h2>Tags</h2>
+    <div class="signal-tags">{{TAGS}}</div>
+  </div>
+
+  <!-- Source -->
+  <div class="signal-content-block">
+    <h2>Source</h2>
+    <p>
+      <a href="{{SOURCE_URL}}" target="_blank" rel="noopener nofollow"
+         style="color:var(--accent); font-family:var(--font-data); font-size:13px;">
+        {{SOURCE_NAME}} ↗
+      </a>
+    </p>
+    <p class="mono muted" style="font-size:11px; margin-top:8px">
+      Published <span data-timestamp="{{PUBLISHED_AT}}">{{PUBLISHED_DISPLAY}}</span>
+    </p>
+  </div>
+
+  <!-- Related Signals -->
+  {{RELATED_SECTION}}
+
+</article>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-logo">SIGNALPULSE</span>
+    <span class="footer-tagline mono">Search intelligence before it goes mainstream</span>
+    <div class="footer-links">
+      <a href="/">Feed</a>
+      <a href="/trending/">Trending</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Search Overlay -->
+<div id="search-overlay" role="dialog" aria-label="Search signals">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search-input" type="text" placeholder="Search signals..." autocomplete="off" spellcheck="false">
+    </div>
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

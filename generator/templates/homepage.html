@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SignalPulse — Search Intelligence Before It Goes Mainstream</title>
+  <meta name="description" content="Real-time search intelligence signals. Trending topics across AI, technology, business, and India — scored, ranked, and explained before they go mainstream.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{SITE_URL}}/">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SignalPulse — Search Intelligence">
+  <meta property="og:description" content="Real-time search intelligence. Trending topics scored and ranked before they go mainstream.">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{SITE_URL}}/assets/images/og/home-og.jpg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SignalPulse — Search Intelligence">
+  <meta name="twitter:description" content="Real-time trending signals. Scored, ranked, explained.">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "SignalPulse",
+    "url": "{{SITE_URL}}",
+    "description": "Search intelligence before it goes mainstream",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "{{SITE_URL}}/search/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <a href="/" class="logo">
+    <span class="logo-dot"></span>
+    SIGNALPULSE
+  </a>
+  <div class="header-right">
+    <nav class="header-nav">
+      <a href="/" class="active">Feed</a>
+      <a href="/trending/">Trending</a>
+      <a href="/categories/ai/">AI</a>
+      <a href="/categories/india/">India</a>
+    </nav>
+    <button class="search-trigger" aria-label="Search signals">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Search
+      <kbd>⌘K</kbd>
+    </button>
+  </div>
+</header>
+
+<!-- Stats Bar -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-val accent" id="live-count">{{SIGNAL_COUNT}}</span>
+    <span class="stat-key">Live Signals</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-val">{{HOT_COUNT}}</span>
+    <span class="stat-key">🔥 Hot</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-val">{{INDIA_COUNT}}</span>
+    <span class="stat-key">India</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-val mono" style="font-size:13px">{{LAST_UPDATED}}</span>
+    <span class="stat-key">Last Updated</span>
+  </div>
+</div>
+
+<!-- Category Filter -->
+<div class="filter-bar" role="tablist">
+  <button class="filter-btn active" data-filter="all" role="tab">All</button>
+  <button class="filter-btn" data-filter="AI" role="tab">AI</button>
+  <button class="filter-btn" data-filter="Technology" role="tab">Tech</button>
+  <button class="filter-btn" data-filter="Business" role="tab">Business</button>
+  <button class="filter-btn" data-filter="India" role="tab">India</button>
+  <button class="filter-btn" data-filter="Finance" role="tab">Finance</button>
+  <button class="filter-btn" data-filter="Science" role="tab">Science</button>
+</div>
+
+<!-- Main Content -->
+<div class="main-layout">
+
+  <!-- Signal Feed -->
+  <main>
+    <div class="section-header">
+      <span class="section-title">Signal Feed</span>
+      <span class="section-meta mono">Updated <span data-timestamp="{{UPDATED_ISO}}">just now</span></span>
+    </div>
+
+    <div class="signal-grid" id="signal-grid">
+      {{SIGNAL_CARDS}}
+    </div>
+  </main>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- AI Product CTA -->
+    <div class="cta-banner">
+      <div class="cta-banner-label">Powered by SignalPulse</div>
+      <div class="cta-banner-title">{{AI_PRODUCT_NAME}}</div>
+      <div class="cta-banner-sub">{{AI_PRODUCT_TAGLINE}}</div>
+      <a href="{{AI_PRODUCT_URL}}" class="cta-btn" target="_blank" rel="noopener">
+        Explore →
+      </a>
+    </div>
+
+    <!-- Score Leaderboard -->
+    <div class="sidebar-block">
+      <div class="sidebar-block-header">Top Signals Today</div>
+      {{LEADERBOARD_ITEMS}}
+    </div>
+
+    <!-- Categories -->
+    <div class="sidebar-block">
+      <div class="sidebar-block-header">Browse Categories</div>
+      {{CATEGORY_LINKS}}
+    </div>
+
+  </aside>
+</div>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-logo">SIGNALPULSE</span>
+    <span class="footer-tagline mono">Search intelligence before it goes mainstream</span>
+    <div class="footer-links">
+      <a href="/trending/">Trending</a>
+      <a href="/categories/ai/">AI</a>
+      <a href="/categories/india/">India</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Search Overlay -->
+<div id="search-overlay" role="dialog" aria-label="Search signals">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search-input" type="text" placeholder="Search signals..." autocomplete="off" spellcheck="false">
+    </div>
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

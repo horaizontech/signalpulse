@@ -1,0 +1,45 @@
+{
+  "newsapi": {
+    "key": "419a7f17cf6f44f1bee3c2d780aa82d1",
+    "endpoint": "https://newsapi.org/v2/top-headlines",
+    "sources_endpoint": "https://newsapi.org/v2/everything",
+    "daily_limit": 100,
+    "queries": [
+      "artificial intelligence",
+      "startup India",
+      "technology trends",
+      "crypto blockchain",
+      "AI tools 2026"
+    ],
+    "categories": [
+      "technology",
+      "business",
+      "science"
+    ]
+  },
+  "hackernews": {
+    "top_stories": "https://hacker-news.firebaseio.com/v0/topstories.json",
+    "item": "https://hacker-news.firebaseio.com/v0/item/{id}.json",
+    "fetch_count": 30,
+    "min_score": 50
+  },
+  "reddit_rss": {
+    "subreddits": [
+      "technology",
+      "artificial",
+      "india",
+      "startups",
+      "MachineLearning",
+      "business",
+      "investing",
+      "IndiaInvestments",
+      "IndiaTech"
+    ],
+    "rss_url": "https://www.reddit.com/r/{subreddit}/.rss",
+    "posts_per_subreddit": 5
+  },
+  "wikipedia_trending": {
+    "endpoint": "https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/{date}",
+    "fetch_count": 20
+  }
+}

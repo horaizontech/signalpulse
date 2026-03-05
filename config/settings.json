@@ -1,0 +1,29 @@
+{
+  "site_name": "SignalPulse",
+  "site_tagline": "Search Intelligence. Before It Goes Mainstream.",
+  "site_url": "https://signalpulse.com",
+  "signals_per_run": 30,
+  "pipeline_log": "logs/pipeline.log",
+  "error_log": "logs/errors.log",
+  "ai_product_name": "YOUR_PRODUCT_NAME",
+  "ai_product_url": "https://your-product-url.com",
+  "ai_product_tagline": "YOUR_PRODUCT_TAGLINE",
+  "categories": [
+    "Technology",
+    "AI",
+    "Business",
+    "India",
+    "Science",
+    "Finance"
+  ],
+  "regions": [
+    "Global",
+    "India"
+  ],
+  "score_weights": {
+    "velocity": 0.4,
+    "cross_platform": 0.3,
+    "recency": 0.2,
+    "regional": 0.1
+  }
+}

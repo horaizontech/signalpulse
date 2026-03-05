@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trending Now — SignalPulse</title>
+  <meta name="description" content="Real-time leaderboard of the top trending signals right now. Ranked by SignalPulse score across AI, technology, business, and India.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="{{SITE_URL}}/trending/">
+  <meta property="og:title" content="Trending Now — SignalPulse">
+  <meta property="og:description" content="Real-time leaderboard of the top trending signals right now.">
+  <meta property="og:url" content="{{SITE_URL}}/trending/">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/" class="logo">
+    <span class="logo-dot"></span>
+    SIGNALPULSE
+  </a>
+  <div class="header-right">
+    <nav class="header-nav">
+      <a href="/">Feed</a>
+      <a href="/trending/" class="active">Trending</a>
+      <a href="/categories/ai/">AI</a>
+      <a href="/categories/india/">India</a>
+    </nav>
+    <button class="search-trigger">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      Search <kbd>⌘K</kbd>
+    </button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span>/</span>
+  <span style="color:var(--text-secondary)">Trending</span>
+</div>
+
+<div class="page-hero">
+  <div class="page-hero-label">Live Leaderboard</div>
+  <h1 class="page-hero-title">Trending Now</h1>
+  <p class="page-hero-sub">Top {{SIGNAL_COUNT}} signals ranked by SignalPulse score · Updated <span data-timestamp="{{UPDATED_ISO}}">recently</span></p>
+</div>
+
+<div class="container">
+  <div style="background:var(--surface); border:1px solid var(--border); border-radius:4px; overflow:hidden; margin-top:24px;">
+    <!-- Table Header -->
+    <div class="trending-row" style="border-bottom:1px solid var(--border-hover); cursor:default;">
+      <span class="tr-rank mono muted" style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase">#</span>
+      <span class="tr-score mono muted" style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase">Score</span>
+      <span class="tr-title mono muted" style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase">Signal</span>
+      <span class="tr-source mono muted" style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase">Source</span>
+      <span class="tr-time mono muted" style="font-size:10px; letter-spacing:0.1em; text-transform:uppercase">Time</span>
+    </div>
+
+    {{TRENDING_ROWS}}
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-logo">SIGNALPULSE</span>
+    <span class="footer-tagline mono">Search intelligence before it goes mainstream</span>
+    <div class="footer-links">
+      <a href="/">Feed</a>
+      <a href="/sitemap.xml">Sitemap</a>
+    </div>
+  </div>
+</footer>
+
+<div id="search-overlay" role="dialog">
+  <div class="search-box">
+    <div class="search-input-wrap">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input id="search-input" type="text" placeholder="Search signals..." autocomplete="off">
+    </div>
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>
